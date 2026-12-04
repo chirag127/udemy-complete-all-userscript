@@ -9,8 +9,9 @@
 // @grant        none
 // @license      MIT
 // @homepageURL  https://github.com/chirag127/udemy-complete-all-userscript
-// @updateURL    https://raw.githubusercontent.com/chirag127/udemy-complete-all-userscript/main/udemy-complete-all-userscript.user.js
-// @downloadURL  https://raw.githubusercontent.com/chirag127/udemy-complete-all-userscript/main/udemy-complete-all-userscript.user.js
+// @updateURL  https://raw.githubusercontent.com/chirag127/udemy-complete-all-userscript/main/udemy-complete-all.user.js
+// @downloadURL  https://raw.githubusercontent.com/chirag127/udemy-complete-all-userscript/main/udemy-complete-all.user.js
+// @supportURL  https://github.com/chirag127/udemy-complete-all-userscript/issues
 // ==/UserScript==
 
 (() => {
