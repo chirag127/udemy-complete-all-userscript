@@ -8,18 +8,23 @@ watching or downloading anything.
 ## How it works
 
 On any `/course/{slug}` or `/course/{slug}/learn/…` page (also `tcsglobal.udemy.com`), a small
-floating card appears at the bottom-left with a **Mark all complete** button. Clicking it:
+floating card appears at the bottom-left with a **Mark all complete** button. On landing pages
+(not `/learn/`), page load looks up the course's numeric id from the slug and caches it in
+`localStorage`. Clicking the button:
 
-1. Resolves the course's numeric id from the slug.
-2. Pulls the full curriculum list (`subscriber-curriculum-items`) — lectures, quizzes, practice
-   and lab items.
+1. Reads the id cached on an earlier page load. If none is cached, it shows a message and stops.
+2. Pulls the full curriculum list (`subscriber-curriculum-items`). The request asks for chapter,
+   lecture, practice, quiz, role-play, graded-lab and graded-role-play items.
 3. Reads your progress (`subscribed-courses/{id}/progress`) to skip what's already done.
 4. Marks each remaining item complete through the same POST endpoints the course UI itself uses
    (`completed-lectures/`, `completed-assignments/`, `completed-graded-labs/`,
    `completed-role-plays/`, `completed-graded-role-plays/`), at a human-ish 350–900 ms cadence.
    Quizzes have no REST completion endpoint: the script first tries `completed-lectures/`, then
-   falls back to clicking the quiz's checkbox in the course sidebar (DOM toggle).
-5. Re-reads progress and reports `X/Y complete`.
+   falls back to clicking the quiz's checkbox in the course sidebar (DOM toggle). That fallback
+   waits 500–1000 ms between quizzes, plus fixed waits of 1200 ms after each click and 2500 ms
+   after expanding collapsed sections.
+5. Re-reads progress and reports `Done: X/Y complete`. The two progress re-reads have no error
+   handling. If either one fails, no result is shown and the status line stays at `Marking…`.
 
 No external services, no video seeking, no adblock interaction. It only calls APIs your
 browser is already authorised to call on your own enrolled courses.
@@ -44,8 +49,9 @@ The script has no build step and no dependencies.
 ## Run
 
 1. Open the public course page `https://www.udemy.com/course/{slug}/` once. The script caches the course id in `localStorage` under `ucav_course_id_{slug}`.
-2. Open the course (landing or `/learn/` page). Click **Mark all complete** in the bottom-left card.
-3. Use the close button to hide the card. The round button brings it back.
+2. Reload that page, or open the course again. The id is read only at page load, so on the first visit the button still reports "No cached course id" and the status line still asks you to visit the course page.
+3. Click **Mark all complete** in the bottom-left card (landing or `/learn/` page).
+4. The close button hides the card. The round reopen button sits inside the same hidden container, so it does not appear. The card comes back only after a page reload.
 
 ## Test
 
@@ -59,7 +65,7 @@ Real completion runs change server-side progress. Run them only on your own enro
 
 ## Configuration
 
-There are no settings. Behavior is fixed in the script: curriculum types (`TYPES`), pacing (350-900 ms between writes) and match patterns (`www.udemy.com`, `tcsglobal.udemy.com`).
+There are no settings. Behavior is fixed in the script: curriculum types (`TYPES`), pacing (350-900 ms between writes; quiz DOM fallback 500-1000 ms between quizzes plus fixed 1200 ms and 2500 ms waits) and match patterns (`www.udemy.com`, `tcsglobal.udemy.com`).
 
 ## Project layout
 
