@@ -15,7 +15,10 @@ floating card appears at the bottom-left with a **Mark all complete** button. Cl
    and lab items.
 3. Reads your progress (`subscribed-courses/{id}/progress`) to skip what's already done.
 4. Marks each remaining item complete through the same POST endpoints the course UI itself uses
-   (`completed-lectures/`, `completed-quizzes/`, …), at a human-ish 350–900 ms cadence.
+   (`completed-lectures/`, `completed-assignments/`, `completed-graded-labs/`,
+   `completed-role-plays/`, `completed-graded-role-plays/`), at a human-ish 350–900 ms cadence.
+   Quizzes have no REST completion endpoint: the script first tries `completed-lectures/`, then
+   falls back to clicking the quiz's checkbox in the course sidebar (DOM toggle).
 5. Re-reads progress and reports `X/Y complete`.
 
 No external services, no video seeking, no adblock interaction. It only calls APIs your
@@ -30,7 +33,7 @@ browser is already authorised to call on your own enrolled courses.
 
 ## Documentation
 
-See the [migration documentation](../../docs/migration.md) for source provenance, installation migration, and verification commands.
+See the [migration documentation](https://github.com/chirag127/userscripts/blob/main/docs/migration.md) for source provenance, installation migration, and verification commands.
 
 ## Install
 
