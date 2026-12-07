@@ -31,3 +31,37 @@ browser is already authorised to call on your own enrolled courses.
 ## Documentation
 
 See the [migration documentation](../../docs/migration.md) for source provenance, installation migration, and verification commands.
+
+## Install
+
+Install a userscript manager such as Tampermonkey or Violentmonkey. Then open the
+[raw install link](https://raw.githubusercontent.com/chirag127/udemy-complete-all-userscript/main/udemy-complete-all.user.js).
+The script has no build step and no dependencies.
+
+## Run
+
+1. Open the public course page `https://www.udemy.com/course/{slug}/` once. The script caches the course id in `localStorage` under `ucav_course_id_{slug}`.
+2. Open the course (landing or `/learn/` page). Click **Mark all complete** in the bottom-left card.
+3. Use the close button to hide the card. The round button brings it back.
+
+## Test
+
+There is no automated test suite. Check syntax with:
+
+```sh
+node --check udemy-complete-all.user.js
+```
+
+Real completion runs change server-side progress. Run them only on your own enrolled courses.
+
+## Configuration
+
+There are no settings. Behavior is fixed in the script: curriculum types (`TYPES`), pacing (350-900 ms between writes) and match patterns (`www.udemy.com`, `tcsglobal.udemy.com`).
+
+## Project layout
+
+- `udemy-complete-all.user.js` - canonical userscript.
+- `udemy-complete-all-userscript.user.js` - byte-identical copy.
+- `AGENTS.md` - agent contracts.
+- `okf/` - knowledge bundle.
+- `LICENSE` - MIT.
