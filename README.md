@@ -69,8 +69,7 @@ There are no settings. Behavior is fixed in the script: curriculum types (`TYPES
 
 ## Project layout
 
-- `udemy-complete-all.user.js` - canonical userscript.
-- `udemy-complete-all-userscript.user.js` - byte-identical copy.
+- `udemy-complete-all.user.js` - the userscript. Installs update from this file.
 - `AGENTS.md` - agent contracts.
 - `okf/` - knowledge bundle.
 - `LICENSE` - MIT.

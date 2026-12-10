@@ -21,16 +21,4 @@ Healthy output (verified 2026-12-07):
 OK
 ```
 
-## Copies match
-
-```sh
-cmp udemy-complete-all.user.js udemy-complete-all-userscript.user.js && echo SAME
-```
-
-Healthy output (verified 2026-12-07):
-
-```text
-SAME
-```
-
 A syntax pass does not prove that every curriculum type completes.
